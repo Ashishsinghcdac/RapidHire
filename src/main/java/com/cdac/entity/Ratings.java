@@ -17,7 +17,7 @@ import lombok.ToString;
 @Getter
 @ToString(callSuper = true)
 @NoArgsConstructor
-public class Ratings {
+public class Ratings extends BaseEntity{
 	@ManyToOne
     @JoinColumn(name = "booking_id", nullable = false)
     private Bookings bookings;
