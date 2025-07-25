@@ -25,16 +25,12 @@ import lombok.ToString;
 @NoArgsConstructor
 public class Payment extends BaseEntity {
 
-    public enum PaymentStatus {
-        PENDING,
-        SUCCESS,
-        FAILED
-    }
+   
 
 
     @ManyToOne
     @JoinColumn(name = "booking_id", nullable = false)
-    private Booking booking;
+    private Bookings bookings;
 
     @Column(name = "razorpay_payment_id")
     private String razorpayPaymentId;
