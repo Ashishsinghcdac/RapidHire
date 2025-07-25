@@ -22,7 +22,7 @@ public class ServiceProvider extends BaseEntity {
 
     @ManyToOne
     @JoinColumn(name = "provider_id", nullable = false) 
-    private ServiceProvider serviceProvider;
+    private User user;
 
     @ManyToOne
     @JoinColumn(name = "service_id", nullable = false) 
