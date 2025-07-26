@@ -10,10 +10,10 @@
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.cdac</groupId>
-	<artifactId>spring_boot_mvc_template</artifactId>
+	<artifactId>Rapid_Hire</artifactId>
 	<version>0.0.1</version>
-	<name>Final_Project</name>
-	<description>Ultimate Project CDAC</description>
+	<name>Rapid_Hire</name>
+	<description>Final Project CDAC</description>
 	<url />
 	<licenses>
 		<license />
