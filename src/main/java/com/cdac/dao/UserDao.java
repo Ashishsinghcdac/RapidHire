@@ -1,5 +1,12 @@
 package com.cdac.dao;
 
-public class UserDao {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.cdac.entity.User;
+
+public interface UserDao extends JpaRepository<User, Long> {
+
+	boolean existsByEmail(String email);
 
 }
+
