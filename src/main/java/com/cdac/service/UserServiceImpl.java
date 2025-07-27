@@ -1,12 +1,30 @@
 package com.cdac.service;
 
 
+import java.math.BigDecimal;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.cdac.config.JwtUtil;
+import com.cdac.custom_exceptions.ResourceNotFoundException;
+import com.cdac.dao.ServiceDao;
+import com.cdac.dao.ServiceProviderDao;
 import com.cdac.dao.UserDao;
+import com.cdac.dto.LoginRequestDto;
+import com.cdac.dto.LoginResponseDto;
+import com.cdac.dto.RegisterRequestDto;
+import com.cdac.dto.ServiceSelectionDto;
 import com.cdac.dto.UserDto;
+import com.cdac.entity.ServiceProvider;
+import com.cdac.entity.Services;
 import com.cdac.entity.User;
+import com.cdac.entity.UserRole;
 
 import jakarta.transaction.Transactional;
 
@@ -15,8 +33,27 @@ import jakarta.transaction.Transactional;
 @Service
 @Transactional
 public class UserServiceImpl implements UserService {
+	
+	private final PasswordEncoder passwordEncoder;
 	@Autowired
 	private UserDao userDao;
+	@Autowired
+	private AuthenticationManager authenticationManager;
+	@Autowired
+	private JwtUtil jwtUtil;
+	@Autowired
+	private UserDetailsService userDetailsService;
+	@Autowired
+	private ServiceDao serviceDao;
+	@Autowired
+	private ServiceProviderDao serviceProviderDao;
+	
+	UserServiceImpl(PasswordEncoder passwordEncoder) {
+        this.passwordEncoder = passwordEncoder;
+    }
+	
+	
+	
 	@Override
     public String addUser(UserDto userDto) {
         if (userDao.existsByEmail(userDto.getEmail())) {
@@ -26,7 +63,7 @@ public class UserServiceImpl implements UserService {
         User user = new User();
         user.setName(userDto.getName());
         user.setEmail(userDto.getEmail());
-        user.setPassword(userDto.getPassword());
+        user.setPassword(passwordEncoder.encode(userDto.getPassword()));
         user.setPhone(userDto.getPhone());  // maps to phone_no in DB
         user.setAddress(userDto.getAddress());
         user.setGoogleId(userDto.getGoogleId());
@@ -35,5 +72,76 @@ public class UserServiceImpl implements UserService {
         userDao.save(user);
         return "User added successfully with ID: " + user.getId();
     }
+
+
+
+	@Override
+	public LoginResponseDto login(LoginRequestDto request) {
+		// 1. Authenticate user credentials
+				authenticationManager.authenticate
+				(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
+				
+				// 2. Load user from database
+				 User user = userDao.findByEmail(request.getEmail())
+					        .orElseThrow(() -> new RuntimeException("User not found"));
+				
+				// 3. Load user details for Spring Security (required for JWT)
+				UserDetails userDetails = userDetailsService.loadUserByUsername(request.getEmail());
+				
+				// 4. Generate JWT token
+				String token = jwtUtil.generateToken(userDetails);
+				
+				// 5. Return LoginResponse DTO
+				return new LoginResponseDto(
+				        token,
+				        user.getRole().name(),
+				        user.getEmail(),
+				        user.getId()
+				    );
+	}
+
+
+
+	@Override
+	@Transactional
+	public String register(RegisterRequestDto request) {
+	    if (userDao.existsByEmail(request.getEmail())) {
+	        throw new ResourceNotFoundException("Email already exists...");
+	    }
+	    
+	    if (request.getRole() == UserRole.ADMIN) {
+	        throw new IllegalArgumentException("Registration as ADMIN is not allowed.");
+	    }
+
+	    // 1. Create and save user
+	    User user = new User();
+	    user.setName(request.getName());
+	    user.setEmail(request.getEmail());
+	    user.setPassword(passwordEncoder.encode(request.getPassword()));
+	    user.setPhone(request.getPhone());
+	    user.setAddress(request.getAddress());
+	    user.setGoogleId(request.getGoogleId());
+	    user.setRole(request.getRole()); // Either USER or SERVICE_PROVIDER
+	    userDao.save(user);
+
+	    // 2. If SERVICE_PROVIDER, add services
+	    if (user.getRole() == UserRole.SERVICE_PROVIDER && request.getServices() != null) {
+	        for (ServiceSelectionDto serviceDto : request.getServices()) {
+	            Services service = serviceDao.findById(serviceDto.getServiceId())
+	                    .orElseThrow(() -> new ResourceNotFoundException("Service ID not found: " + serviceDto.getServiceId()));
+
+	            ServiceProvider sp = new ServiceProvider();
+	            sp.setProvider(user);  // FK to users
+	            sp.setServices(service); // FK to services
+	            sp.setPrice(serviceDto.getPrice());
+	            sp.setRating(BigDecimal.valueOf(0.0)); // default
+	            sp.setAvailability(true); // default available
+	            serviceProviderDao.save(sp);
+	        }
+	    }
+
+	    return "User registered successfully as " + user.getRole().name();
+	}
+
 
 }
