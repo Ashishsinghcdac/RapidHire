@@ -9,13 +9,13 @@ import com.cdac.dto.UserDto;
 import com.cdac.service.UserService;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/users")
 public class UserController {
 
     @Autowired
     private UserService userService;
 
-    @PostMapping("/add_users")
+    @PostMapping("/add_user")
     public ResponseEntity<?> addUser(@RequestBody UserDto userDto) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED)
