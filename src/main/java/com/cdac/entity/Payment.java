@@ -40,9 +40,6 @@ public class Payment extends BaseEntity {
 
     @Enumerated(EnumType.STRING) 
     @Column(name = "status", nullable = false)
-    private PaymentStatus status;
+    private PaymentStatus status;// PENDING, SUCCESS, FAILED
 
-    @CreationTimestamp 
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
 }

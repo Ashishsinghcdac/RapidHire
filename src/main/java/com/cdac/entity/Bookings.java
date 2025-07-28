@@ -36,7 +36,7 @@ public class Bookings extends BaseEntity {
 	
 	@Enumerated(EnumType.STRING)
 	@Column(name = "status", nullable = false)
-	private BookingStatus status;
+	private BookingStatus status;//PENDING, CONFIRMED, COMPLETED, CANCELLED;
 	
 	@Column(name = "total_price", precision = 10, scale = 2, nullable = false)
 	private BigDecimal totalPrice;

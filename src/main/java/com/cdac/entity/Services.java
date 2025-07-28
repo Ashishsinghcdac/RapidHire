@@ -21,4 +21,5 @@ public class Services extends BaseEntity {
 	private String description;
 	@Column(name = "base_price", precision = 10, scale = 2, nullable = false)
 	private BigDecimal basePrice;
+	
 }
