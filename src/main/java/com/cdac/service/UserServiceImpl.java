@@ -133,7 +133,7 @@ public class UserServiceImpl implements UserService {
 	            ServiceProvider sp = new ServiceProvider();
 	            sp.setProvider(user);  // FK to users
 	            sp.setServices(service); // FK to services
-	            sp.setPrice(serviceDto.getPrice());
+	            sp.setPrice(service.getBasePrice());
 	            sp.setRating(BigDecimal.valueOf(0.0)); // default
 	            sp.setAvailability(true); // default available
 	            serviceProviderDao.save(sp);

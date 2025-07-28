@@ -2,8 +2,6 @@ package com.cdac.entity;
 
 public enum PaymentStatus {
 	
-	        PENDING,
-	        SUCCESS,
-	        FAILED
+	        PENDING, SUCCESS, FAILED
 	    }
 

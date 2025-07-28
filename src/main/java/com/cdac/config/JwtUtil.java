@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 import io.jsonwebtoken.*;
 
 import io.jsonwebtoken.security.Keys;
+import jakarta.servlet.http.HttpServletRequest;
+
 import javax.crypto.SecretKey;
 
 @Component
@@ -61,4 +63,16 @@ public class JwtUtil {
         String username = extractUsername(token);
         return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
+    
+    public String extractUsernameFromRequest(HttpServletRequest request) {
+        final String authHeader = request.getHeader("Authorization");
+
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String token = authHeader.substring(7); // Remove "Bearer "
+            return extractUsername(token);
+        }
+
+        throw new RuntimeException("Authorization header is missing or invalid");
+    }
+
 }
