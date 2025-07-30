@@ -38,10 +38,10 @@ public class BookingServiceImpl implements BookingService {
 	@Override
 	public BookingResponseDto bookService(String email, BookingRequestDto dto) {
 		User customer = userDao.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Customer not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found"));
 
         ServiceProvider sp = serviceProviderDao.findById(dto.getServiceProviderId())
-                .orElseThrow(() -> new RuntimeException("Service Provider not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Service Provider not found"));
         
         BigDecimal servicePrice = sp.getPrice();
         

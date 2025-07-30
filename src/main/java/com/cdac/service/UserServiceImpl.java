@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.cdac.config.JwtUtil;
+import com.cdac.custom_exceptions.ResourceAlreadyExistsException;
 import com.cdac.custom_exceptions.ResourceNotFoundException;
 import com.cdac.dao.ServiceDao;
 import com.cdac.dao.ServiceProviderDao;
@@ -57,7 +58,7 @@ public class UserServiceImpl implements UserService {
 	@Override
     public String addUser(UserDto userDto) {
         if (userDao.existsByEmail(userDto.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            throw new ResourceAlreadyExistsException("Email already exists");
         }
 
         User user = new User();
@@ -83,7 +84,7 @@ public class UserServiceImpl implements UserService {
 				
 				// 2. Load user from database
 				 User user = userDao.findByEmail(request.getEmail())
-					        .orElseThrow(() -> new RuntimeException("User not found"));
+					        .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 				
 				// 3. Load user details for Spring Security (required for JWT)
 				UserDetails userDetails = userDetailsService.loadUserByUsername(request.getEmail());
