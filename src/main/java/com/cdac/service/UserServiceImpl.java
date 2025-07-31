@@ -26,6 +26,7 @@ import com.cdac.entity.ServiceProvider;
 import com.cdac.entity.Services;
 import com.cdac.entity.User;
 import com.cdac.entity.UserRole;
+import com.cdac.utils.ServiceResult;
 
 import jakarta.transaction.Transactional;
 
@@ -145,4 +146,14 @@ public class UserServiceImpl implements UserService {
 	}
 
 
+
+	@Override
+	
+	public String deleteUserById(Long id) {
+		if (!userDao.existsById(id)){
+			throw new ResourceNotFoundException("User not found");
+		}
+		userDao.deleteById(id);
+		return "User Deleted";
+		}
 }

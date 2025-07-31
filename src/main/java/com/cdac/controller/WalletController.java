@@ -1,11 +1,9 @@
 package com.cdac.controller;
 
 
-import com.cdac.custom_exceptions.ResourceNotFoundException;
-import com.cdac.dao.UserDao;
 import com.cdac.dto.AddMoneyRequestDto;
 import com.cdac.dto.WalletTransactionDto;
-import com.cdac.entity.User;
+
 import com.cdac.service.WalletService;
 import com.cdac.utils.ServiceResult;
 
@@ -13,7 +11,7 @@ import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
