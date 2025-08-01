@@ -1,5 +1,7 @@
 package com.cdac.utils;
 
+
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,6 +13,10 @@ public class ServiceResult<T> {
     private boolean success;
     private String message;
     private T data;
+    
+    public boolean getStatus() {
+        return success;
+    }
 
     // Static factory methods for convenience
     public static <T> ServiceResult<T> success(String message, T data) {
@@ -24,4 +30,6 @@ public class ServiceResult<T> {
     public static <T> ServiceResult<T> failure(String message) {
         return new ServiceResult<>(false, message, null);
     }
+
+	
 }

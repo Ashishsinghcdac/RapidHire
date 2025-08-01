@@ -2,6 +2,7 @@ package com.cdac.service;
 
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -12,7 +13,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.cdac.config.JwtUtil;
+import com.cdac.custom_exceptions.ResourceAlreadyExistsException;
 import com.cdac.custom_exceptions.ResourceNotFoundException;
+import com.cdac.dao.BookingDao;
 import com.cdac.dao.ServiceDao;
 import com.cdac.dao.ServiceProviderDao;
 import com.cdac.dao.UserDao;
@@ -21,10 +24,13 @@ import com.cdac.dto.LoginResponseDto;
 import com.cdac.dto.RegisterRequestDto;
 import com.cdac.dto.ServiceSelectionDto;
 import com.cdac.dto.UserDto;
+import com.cdac.dto.UserViewAllBooking;
+import com.cdac.entity.Bookings;
 import com.cdac.entity.ServiceProvider;
 import com.cdac.entity.Services;
 import com.cdac.entity.User;
 import com.cdac.entity.UserRole;
+import com.cdac.utils.ServiceResult;
 
 import jakarta.transaction.Transactional;
 
@@ -47,6 +53,8 @@ public class UserServiceImpl implements UserService {
 	private ServiceDao serviceDao;
 	@Autowired
 	private ServiceProviderDao serviceProviderDao;
+	@Autowired
+	private BookingDao bookingDao;
 	
 	UserServiceImpl(PasswordEncoder passwordEncoder) {
         this.passwordEncoder = passwordEncoder;
@@ -57,7 +65,7 @@ public class UserServiceImpl implements UserService {
 	@Override
     public String addUser(UserDto userDto) {
         if (userDao.existsByEmail(userDto.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            throw new ResourceAlreadyExistsException("Email already exists");
         }
 
         User user = new User();
@@ -83,7 +91,7 @@ public class UserServiceImpl implements UserService {
 				
 				// 2. Load user from database
 				 User user = userDao.findByEmail(request.getEmail())
-					        .orElseThrow(() -> new RuntimeException("User not found"));
+					        .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 				
 				// 3. Load user details for Spring Security (required for JWT)
 				UserDetails userDetails = userDetailsService.loadUserByUsername(request.getEmail());
@@ -144,4 +152,38 @@ public class UserServiceImpl implements UserService {
 	}
 
 
+
+	@Override
+	
+	public String deleteUserById(Long id) {
+		if (!userDao.existsById(id)){
+			throw new ResourceNotFoundException("User not found");
+		}
+		userDao.deleteById(id);
+		return "User Deleted";
+		}
+
+
+
+	@Override
+	public List<UserViewAllBooking> getBookingsForLoggedInUser(String email) {
+		// Get the user who is logged in
+	    User user = userDao.findByEmail(email)
+	        .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+
+	    // Fetch bookings in descending order
+	    List<Bookings> bookings = bookingDao.findByUserOrderByBookingDateDesc(user);
+
+	    // Map to DTO
+	    return bookings.stream().map(booking -> {
+	    	UserViewAllBooking dto = new UserViewAllBooking();
+	        dto.setBookingId(booking.getId());
+	        dto.setServiceProviderName(booking.getServiceProvider().getProvider().getName());
+	        dto.setServiceName(booking.getServiceProvider().getServices().getName());
+	        dto.setBookingDate(booking.getBookingDate());
+	        dto.setStatus(booking.getStatus());
+	        return dto;
+	    }).toList();
+	}
 }

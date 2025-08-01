@@ -2,7 +2,6 @@ package com.cdac.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -14,16 +13,37 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.cdac.dao.BookingDao;
+import com.cdac.dao.ServiceDao;
+import com.cdac.dao.ServiceProviderDao;
+import com.cdac.dao.UserDao;
+import com.cdac.dto.AdminViewBookingsDto;
+import com.cdac.dto.AdminViewRatingDto;
+import com.cdac.dto.AdminViewServicesDto;
+import com.cdac.dto.AdminViewUserDto;
+import com.cdac.entity.Bookings;
+import com.cdac.entity.ServiceProvider;
 import com.cdac.entity.Services;
+import com.cdac.entity.User;
 import com.cdac.service.ServiceManagementService;
+import com.cdac.service.UserService;
+
+
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/admin")      
 @PreAuthorize("hasRole('ADMIN')")
+@RequiredArgsConstructor
 public class AdminController {
 
-	@Autowired
-	 private ServiceManagementService serviceManagementService;
+    private final BookingDao bookingDao;
+	private final ServiceManagementService serviceManagementService;
+	private final UserDao userDao;
+	private final UserService userService;
+	private final ServiceDao serviceDao;
+	private final ServiceProviderDao serviceProviderDao;
+	
 	
 	//--------------------------------Services Management by ADMIN--------------------------------------------------
 	@PostMapping("/services")
@@ -32,8 +52,17 @@ public class AdminController {
     }
 
     @GetMapping("/services")
-    public ResponseEntity<List<Services>> getAllServices() {
-        return ResponseEntity.ok(serviceManagementService.getAllServices());
+    public ResponseEntity<List<AdminViewServicesDto>> getAllServices() {
+        List<Services> services = serviceDao.findAll();
+        List<AdminViewServicesDto> dtos = services.stream().map(service -> {
+        	AdminViewServicesDto dto = new AdminViewServicesDto();
+        	dto.setId(service.getId());
+        	dto.setName(service.getName());
+        	dto.setDescription(service.getDescription());
+        	dto.setBasePrice(service.getBasePrice());
+        	return dto;
+        }).toList();
+        return ResponseEntity.ok(dtos);
     }
 
     @PutMapping("/services/{id}")
@@ -45,5 +74,67 @@ public class AdminController {
     public ResponseEntity<String> deleteService(@PathVariable Long id) {
         return ResponseEntity.ok(serviceManagementService.deleteService(id));
     }
-   // ----------------------------------------------------------------------------------------------------------------------------
+    
+    //--------------------------------------Users Management by ADMIN----------------------------------------------------
+    
+    @GetMapping("/users")
+    public ResponseEntity<List<AdminViewUserDto>> getAllUsers(){
+    	List<User> user = userDao.findAll();
+    	List<AdminViewUserDto> dtos = user.stream().map(users -> {
+    		AdminViewUserDto dto = new AdminViewUserDto();
+    		dto.setId(users.getId());
+    		dto.setName(users.getName());
+    		dto.setEmail(users.getEmail());
+    		dto.setPhone(users.getPhone());
+    		dto.setAddress(users.getAddress());
+    		dto.setRole(users.getRole());
+    		return dto;
+    	}).toList();
+    	
+    	return ResponseEntity.ok(dtos);
+    }
+    
+    
+    @DeleteMapping("/users/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable Long id){
+    	userService.deleteUserById(id);
+    	return ResponseEntity.ok("User deleted Successfully");
+    }
+    
+  //-------------------------------------Bookings Management by ADMIN--------------------------------------------------
+    
+    @GetMapping("/bookings")
+    public ResponseEntity<List<AdminViewBookingsDto>> getAllBookings(){
+    	List<Bookings> bookings = bookingDao.findAll();
+    	List<AdminViewBookingsDto> dtos = bookings.stream().map(booking ->{
+    		AdminViewBookingsDto dto = new AdminViewBookingsDto();
+    		dto.setBookingId(booking.getId());
+    		dto.setUserName(booking.getUser().getName());
+    		dto.setServiceProviderName(booking.getServiceProvider().getProvider().getName());
+    		dto.setServiceTitle(booking.getServiceProvider().getServices().getName());
+    		dto.setBookingDate(booking.getBookingDate());
+    		dto.setStatus(booking.getStatus());
+    		dto.setTotalPrice(booking.getTotalPrice());
+    		return dto;
+    	}).toList();
+    	
+    	return ResponseEntity.ok(dtos);
+    }
+    
+  //-------------------------------------Service providers and their average ratings-----------------------------------------
+    @GetMapping("/ratings")
+    public ResponseEntity<List<AdminViewRatingDto>> getServiceProvidersAndRatings(){
+    	List<ServiceProvider> serviceProvider = serviceProviderDao.findAll();
+    	List<AdminViewRatingDto> dtos = serviceProvider.stream().map(serviceProviders ->{
+    		AdminViewRatingDto dto = new AdminViewRatingDto();
+    		dto.setServiceProviderName(serviceProviders.getProvider().getName());
+    		dto.setServiceName(serviceProviders.getServices().getName());
+    		dto.setRating(serviceProviders.getRating());
+    		return dto;
+    	}).toList();
+    	return ResponseEntity.ok(dtos);
+    }
+
 }
+
+

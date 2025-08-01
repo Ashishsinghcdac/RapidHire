@@ -25,11 +25,9 @@ import lombok.ToString;
 @NoArgsConstructor
 public class Payment extends BaseEntity {
 
-   
-
-
+  
     @ManyToOne
-    @JoinColumn(name = "booking_id", nullable = false)
+    @JoinColumn(name = "booking_id", nullable = true)
     private Bookings bookings;
 
     @Column(name = "razorpay_payment_id")

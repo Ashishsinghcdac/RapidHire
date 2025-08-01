@@ -1,5 +1,7 @@
 package com.cdac.entity;
 
+import java.math.BigDecimal;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -32,5 +34,7 @@ public class User extends BaseEntity{
 	@Enumerated(EnumType.STRING)
 	@Column(name = "role", nullable = false)
 	private UserRole role;
+	@Column(name = "wallet_amount", precision = 10, scale = 2)
+	private BigDecimal walletAmount = BigDecimal.ZERO;
 	
 }

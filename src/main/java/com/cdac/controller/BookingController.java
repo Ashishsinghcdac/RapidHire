@@ -30,7 +30,7 @@ public class BookingController {
 	    public ResponseEntity<BookingResponseDto> bookService(@RequestBody BookingRequestDto dto) {
 	        // extract email from security context
 	        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-	        String email = authentication.getName(); // JWT stores email as username
+	        String email = authentication.getName(); // JWT stores email as user name
 
 	        BookingResponseDto response = bookingService.bookService(email, dto);
 	        return ResponseEntity.ok(response);
