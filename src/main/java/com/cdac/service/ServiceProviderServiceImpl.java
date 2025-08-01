@@ -1,5 +1,6 @@
 package com.cdac.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -49,6 +50,20 @@ public class ServiceProviderServiceImpl implements ServiceProviderService {
 	        dto.setStatus(booking.getStatus());
 	        return dto;
 	    }).toList();
+	}
+
+	@Override
+	public BigDecimal getAverageRating(String email) {
+		// Step 1: Get user by email
+	    User user = userDao.findByEmail(email)
+	        .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+	    // Step 2: Get service provider linked to this user
+	    ServiceProvider serviceProvider = serviceProviderDao.findByProvider(user)
+	        .orElseThrow(() -> new ResourceNotFoundException("Service Provider not found"));
+	    
+        return serviceProvider.getRating();
+		
 	}
 
 }

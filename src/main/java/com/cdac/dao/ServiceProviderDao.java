@@ -11,4 +11,5 @@ public interface ServiceProviderDao extends JpaRepository<ServiceProvider, Long>
 
 	Optional<ServiceProvider> findByProvider(User provider);
 
+
 }

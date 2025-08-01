@@ -39,7 +39,7 @@ public class SecurityConfig {
                     "/swagger-ui/**",
                     "/swagger-ui.html"
                 ).permitAll()
-                .requestMatchers("/api/provider/**").hasRole("SERVICE_PROVIDER")
+                .requestMatchers("/api/sp/**").hasRole("SERVICE_PROVIDER")
                 .requestMatchers("/api/user/**").hasRole("USER")
                 .anyRequest().authenticated()
             )

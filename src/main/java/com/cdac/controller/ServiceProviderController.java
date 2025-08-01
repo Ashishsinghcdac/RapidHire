@@ -28,5 +28,11 @@ public class ServiceProviderController {
 	    List<SPViewAllBookingDto> bookings = serviceProviderService.getBookingsForLoggedInProvider(email);
 	    return ResponseEntity.ok(bookings);
 	}
+	
+	@GetMapping("/my-rating")
+	public ResponseEntity<?> getAverageRating(){
+		String email = SecurityContextHolder.getContext().getAuthentication().getName();
+		return ResponseEntity.ok(serviceProviderService.getAverageRating(email));
+	}
 
 }
