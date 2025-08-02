@@ -17,10 +17,12 @@ import com.cdac.dao.BookingDao;
 import com.cdac.dao.ServiceDao;
 import com.cdac.dao.ServiceProviderDao;
 import com.cdac.dao.UserDao;
+import com.cdac.dto.AddServiceDto;
 import com.cdac.dto.AdminViewBookingsDto;
 import com.cdac.dto.AdminViewRatingDto;
 import com.cdac.dto.AdminViewServicesDto;
 import com.cdac.dto.AdminViewUserDto;
+import com.cdac.dto.UpdateServiceDto;
 import com.cdac.entity.Bookings;
 import com.cdac.entity.ServiceProvider;
 import com.cdac.entity.Services;
@@ -47,9 +49,10 @@ public class AdminController {
 	
 	//--------------------------------Services Management by ADMIN--------------------------------------------------
 	@PostMapping("/services")
-    public ResponseEntity<String> addService(@RequestBody Services serviceReq) {
-        return ResponseEntity.ok(serviceManagementService.addService(serviceReq));
-    }
+	public ResponseEntity<String> addService(@RequestBody AddServiceDto dto) {
+	    return ResponseEntity.ok(serviceManagementService.addService(dto));
+	}
+
 
     @GetMapping("/services")
     public ResponseEntity<List<AdminViewServicesDto>> getAllServices() {
@@ -66,8 +69,8 @@ public class AdminController {
     }
 
     @PutMapping("/services/{id}")
-    public ResponseEntity<Services> updateService(@PathVariable Long id, @RequestBody Services serviceReq) {
-        return ResponseEntity.ok(serviceManagementService.updateService(id, serviceReq));
+    public ResponseEntity<Services> updateService(@PathVariable Long id, @RequestBody UpdateServiceDto dto) {
+        return ResponseEntity.ok(serviceManagementService.updateService(id, dto));
     }
 
     @DeleteMapping("/services/{id}")
@@ -127,6 +130,7 @@ public class AdminController {
     	List<ServiceProvider> serviceProvider = serviceProviderDao.findAll();
     	List<AdminViewRatingDto> dtos = serviceProvider.stream().map(serviceProviders ->{
     		AdminViewRatingDto dto = new AdminViewRatingDto();
+    		dto.setId(serviceProviders.getId());
     		dto.setServiceProviderName(serviceProviders.getProvider().getName());
     		dto.setServiceName(serviceProviders.getServices().getName());
     		dto.setRating(serviceProviders.getRating());
