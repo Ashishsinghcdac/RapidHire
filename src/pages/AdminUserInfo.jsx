@@ -33,6 +33,7 @@ const AllUsers = () => {
     try {
       await deleteUser(id);
       setUsers(users.filter((user) => user.id !== id));
+      toast.success("User deleted successfully.");
     } catch (err) {
       setError("Failed to delete user.");
     }
