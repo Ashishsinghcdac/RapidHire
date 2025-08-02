@@ -1,35 +1,65 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import './index.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import Navbar from './components/common/Navbar';
+import Footer from './components/common/Footer';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import AboutUs from './pages/AboutUs';
+import ContactUs from './pages/ContactUs';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminUserInfo from './pages/AdminUserInfo';
+import AdminBookingInfo from './pages/AdminBookingInfo';
+import AdminServiceInfo from './pages/AdminServiceInfo';
+import AdminRatingInfo from './pages/AdminRatingInfo';
+import ServiceProviderDashboard from './pages/ServiceProviderDashboard';
+import ProtectedRoute from './components/authentication/ProtectedRoute';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="d-flex flex-column min-vh-100">
+      <Router>
+        <Navbar />
+        <ToastContainer
+          position="top-right"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
+        <main className="flex-fill">
+          <div className="container my-5">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/aboutus" element={<AboutUs />} />
+              <Route path="/contactus" element={<ContactUs />} />
+
+              <Route element={<ProtectedRoute allowedRoles={['ADMIN']}/>}>
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/user-info" element={<AdminUserInfo />} />
+              <Route path="/admin/booking-info" element={<AdminBookingInfo />} />
+              <Route path="/admin/services-info" element={<AdminServiceInfo />} />
+              <Route path="/admin/ratings-info" element={<AdminRatingInfo />} />
+              </Route>
+              <Route element={<ProtectedRoute allowedRoles={['SERVICE_PROVIDER']}/>}>
+              <Route path="/service-provider" element={<ServiceProviderDashboard />} />
+              </Route>
+            </Routes>
+          </div>
+        </main>
+        <Footer />
+      </Router>
+    </div>
+  );
 }
 
-export default App
+export default App;
