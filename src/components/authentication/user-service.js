@@ -53,3 +53,15 @@ export const updateBookingStatus = (bookingId, status) => {
 export const getAllRatings = () => {
   return myAxios.get("/admin/ratings").then((res) => res.data);
 }
+
+export const getAllBookingByServiceProvider = () => {
+  return myAxios.get("/sp/my-bookings").then((res) => res.data);
+}
+
+export const getMyRatings = () => {
+  return myAxios.get("/sp/my-rating").then((res) => res.data);
+}
+
+export const getWalletBalance = () => {
+  return myAxios.get("/wallet/balance").then((res) => res.data);
+}

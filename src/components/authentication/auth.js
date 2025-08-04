@@ -2,6 +2,7 @@ export const doLogin = (data, next) => {
   localStorage.setItem("token", data.token);
   localStorage.setItem("role", data.role);
   localStorage.setItem("email", data.email);
+  localStorage.setItem("name", data.name);
   next();
 };
 
@@ -21,6 +22,9 @@ export const logout = () => {
 
 export const getCurrentUserEmail = () => {
   return localStorage.getItem("email");
+};
+export const getCurrentUserName = () => {
+  return localStorage.getItem("name");
 };
 
 export const getCurrentUserRole = () => {

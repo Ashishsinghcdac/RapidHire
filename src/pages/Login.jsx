@@ -3,7 +3,7 @@ import { loginUser } from '../components/authentication/user-service';
 import { doLogin } from '../components/authentication/auth';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import logo4 from '../assets/images/logo4.png'; // Adjust path if needed
+import logo4 from '../assets/images/logo4.png'; 
 
 function Login() {
   const [email, setEmail] = useState('');

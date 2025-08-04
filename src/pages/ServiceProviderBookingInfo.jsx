@@ -1,0 +1,143 @@
+import React, { useEffect, useState } from "react";
+import { getAllBookingByServiceProvider, updateBookingStatus } from "../components/authentication/user-service";
+import { toast } from "react-toastify";
+
+const STATUS_OPTIONS = ["CONFIRMED", "COMPLETED"];
+
+const ServiceProviderBookingInfo = () => {
+  const [bookings, setBookings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [updatingId, setUpdatingId] = useState(null);
+  const [statusUpdate, setStatusUpdate] = useState("");
+
+  const fetchBookings = async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const data = await getAllBookingByServiceProvider();
+      setBookings(data);
+    } catch (err) {
+      setError("Failed to load bookings.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchBookings();
+  }, []);
+
+  const handleStatusChange = (bookingId, newStatus) => {
+    setUpdatingId(bookingId);
+    setStatusUpdate(newStatus);
+  };
+
+  const handleStatusUpdate = async (bookingId) => {
+    try {
+      await updateBookingStatus(bookingId, statusUpdate);
+      setUpdatingId(null);
+      setStatusUpdate("");
+      fetchBookings();
+      toast.success("Booking status updated successfully.");
+    } catch (err) {
+      setError("Failed to update status.");
+      toast.error("Failed to update status.");
+    }
+  };
+
+  if (loading) return <p>Loading bookings...</p>;
+  if (error) return <p className="text-danger">{error}</p>;
+
+  return (
+    <div className="container py-4">
+      <h3 className="mb-4 fw-bold text-center">My Bookings</h3>
+      <div className="table-responsive">
+        <table className="table table-bordered table-hover align-middle">
+          <thead className="table-light">
+            <tr>
+              <th>Booking ID</th>
+              <th>Customer Name</th>
+              <th>Service Title</th>
+              <th>Booking Date</th>
+              <th>Status</th>
+              <th>Update Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bookings && bookings.length > 0 ? (
+              bookings.map((booking) => (
+                <tr key={booking.bookingId}>
+                  <td>{booking.bookingId}</td>
+                  <td>{booking.customerName}</td>
+                  <td>{booking.serviceTitle}</td>
+                  <td>
+                    {booking.bookingDate
+                      ? new Date(booking.bookingDate).toLocaleString()
+                      : ""}
+                  </td>
+                  <td>{booking.status}</td>
+                  <td>
+                    {updatingId === booking.bookingId ? (
+                      <div className="d-flex">
+                        <select
+                          className="form-select form-select-sm me-2"
+                          value={statusUpdate}
+                          onChange={(e) => setStatusUpdate(e.target.value)}
+                        >
+                          <option value="">Select Status</option>
+                          {STATUS_OPTIONS.map((status) => (
+                            <option key={status} value={status}>
+                              {status}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          className="btn btn-success btn-sm me-1"
+                          onClick={() => handleStatusUpdate(booking.bookingId)}
+                        >
+                          Save
+                        </button>
+                        <button
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => setUpdatingId(null)}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        className="btn btn-primary btn-sm"
+                        onClick={() => {
+                          if (
+                            booking.status === "COMPLETED" ||
+                            booking.status === "CANCELLED"
+                          ) {
+                            toast.error("Booking is already closed");
+                            return;
+                          }
+                          handleStatusChange(booking.bookingId, booking.status);
+                        }}
+                      >
+                        Update Status
+                      </button>
+                    )}
+                  </td>
+
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="6" className="text-center">
+                  No bookings found.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+export default ServiceProviderBookingInfo;

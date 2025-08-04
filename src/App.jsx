@@ -15,7 +15,9 @@ import AdminBookingInfo from './pages/AdminBookingInfo';
 import AdminServiceInfo from './pages/AdminServiceInfo';
 import AdminRatingInfo from './pages/AdminRatingInfo';
 import ServiceProviderDashboard from './pages/ServiceProviderDashboard';
+import ServiceProviderBookingInfo from './pages/ServiceProviderBookingInfo';
 import ProtectedRoute from './components/authentication/ProtectedRoute';
+import CustomerProfile from './pages/CustomerProfile';
 import './App.css';
 
 function App() {
@@ -52,7 +54,12 @@ function App() {
               </Route>
               <Route element={<ProtectedRoute allowedRoles={['SERVICE_PROVIDER']}/>}>
               <Route path="/service-provider" element={<ServiceProviderDashboard />} />
+              <Route path="/sp/my-bookings" element={<ServiceProviderBookingInfo />} />
               </Route>
+              <Route element={<ProtectedRoute allowedRoles={['USER']}/>}>
+              <Route path="/profile" element={<CustomerProfile />} />
+              </Route>
+
             </Routes>
           </div>
         </main>
