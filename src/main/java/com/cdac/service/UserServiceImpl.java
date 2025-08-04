@@ -103,6 +103,7 @@ public class UserServiceImpl implements UserService {
 				return new LoginResponseDto(
 				        token,
 				        user.getRole().name(),
+				        user.getName(),
 				        user.getEmail(),
 				        user.getId()
 				    );

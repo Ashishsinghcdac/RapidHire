@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Data
 public class AdminViewRatingDto {
-
+	private Long Id;
 	private String serviceProviderName;
 	private String serviceName;
 	private BigDecimal Rating;

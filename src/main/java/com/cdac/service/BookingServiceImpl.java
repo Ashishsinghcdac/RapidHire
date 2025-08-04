@@ -84,38 +84,52 @@ public class BookingServiceImpl implements BookingService {
 	public ServiceResult<String> updateBookingStatus(Long bookingId, BookingStatus newStatus, String requesterEmail) {
 	    Bookings booking = bookingDao.findById(bookingId)
 	        .orElseThrow(() -> new ResourceNotFoundException("Booking not found"));
+	    
+	    if (booking.getStatus() == BookingStatus.COMPLETED) {
+	        return ServiceResult.failure("Cannot update status. Booking is already marked as COMPLETED.");
+	    }
+	    
+	    if (booking.getStatus() == BookingStatus.CANCELLED) {
+	        return ServiceResult.failure("Cannot update status. Booking is already marked as CANCELLED.");
+	    }
 
 	    User requester = userDao.findByEmail(requesterEmail)
 	        .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
 	    UserRole role = requester.getRole();
 
-	    // Role-based status change rules
 	    switch (newStatus) {
-	        case CONFIRMED:
-	        case COMPLETED:
-	            // Only service provider who owns the booking can confirm or complete
-	            if (!role.equals(UserRole.SERVICE_PROVIDER) ||
-	                !booking.getServiceProvider().getProvider().getId().equals(requester.getId())) {
-	                return ServiceResult.failure("Only the assigned service provider can change status to " + newStatus);
-	            }
+	    
+	    default:
+	        if (role.equals(UserRole.ADMIN)) {
+	            
 	            break;
+	        }
 
-	        case CANCELLED:
-	            // Only customer can cancel their own booking
-	            if (!role.equals(UserRole.USER) ||
-	                !booking.getUser().getId().equals(requester.getId())) {
-	                return ServiceResult.failure("Only the customer can cancel this booking.");
-	            }
-	            break;
+	        
+	        switch (newStatus) {
+	            case CONFIRMED:
+	            case COMPLETED:
+	                // Only the assigned service provider can confirm or complete
+	                if (!role.equals(UserRole.SERVICE_PROVIDER) ||
+	                    !booking.getServiceProvider().getProvider().getId().equals(requester.getId())) {
+	                    return ServiceResult.failure("Only the assigned service provider can change status to " + newStatus);
+	                }
+	                break;
 
-	        default:
-	            // Admin override (optional)
-	            if (!role.equals(UserRole.ADMIN)) {
-	                return ServiceResult.failure("Only ADMIN can set status to " + newStatus);
-	            }
-	            break;
-	    }
+	            case CANCELLED:
+	                // Only the customer can cancel their own booking
+	                if (!role.equals(UserRole.USER) ||
+	                    !booking.getUser().getId().equals(requester.getId())) {
+	                    return ServiceResult.failure("Only the customer can cancel this booking.");
+	                }
+	                break;
+
+	            default:
+	                return ServiceResult.failure("Unauthorized status change.");
+	        }
+	        break;
+	}
 
 	    booking.setStatus(newStatus);
 	    booking.setUpdatedOn(LocalDateTime.now());

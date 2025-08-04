@@ -8,6 +8,9 @@ import org.springframework.stereotype.Service;
 import com.cdac.custom_exceptions.ResourceAlreadyExistsException;
 import com.cdac.custom_exceptions.ResourceNotFoundException;
 import com.cdac.dao.ServiceDao;
+import com.cdac.dto.AddServiceDto;
+import com.cdac.dto.AdminViewServicesDto;
+import com.cdac.dto.UpdateServiceDto;
 import com.cdac.entity.Services;
 
 import jakarta.transaction.Transactional;
@@ -20,10 +23,16 @@ public class ServiceManagementServiceImpl implements ServiceManagementService {
     private ServiceDao serviceDao;
 
 	@Override
-	public String addService(Services service) {
-        if (serviceDao.existsByName(service.getName())) {
+	public String addService(AddServiceDto dto) {
+        if (serviceDao.existsByName(dto.getName())) {
             throw new ResourceAlreadyExistsException("Service already exists");
         }
+        
+        Services service = new Services();
+        service.setName(dto.getName());
+        service.setDescription(dto.getDescription());
+        service.setBasePrice(dto.getBasePrice());
+        
         serviceDao.save(service);
         return "Service added successfully";
     }
@@ -34,11 +43,19 @@ public class ServiceManagementServiceImpl implements ServiceManagementService {
     }
 
 	@Override
-	public Services updateService(Long id, Services updated) {
+	public Services updateService(Long id, UpdateServiceDto dto) {
         Services existing = serviceDao.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Service not found"));
-        existing.setName(updated.getName());
-        existing.setDescription(updated.getDescription());
+        
+        if (dto.getName() != null)
+            existing.setName(dto.getName());
+
+        if (dto.getDescription() != null)
+            existing.setDescription(dto.getDescription());
+
+        if (dto.getBasePrice() != null)
+            existing.setBasePrice(dto.getBasePrice());
+
         return serviceDao.save(existing);
     }
 
