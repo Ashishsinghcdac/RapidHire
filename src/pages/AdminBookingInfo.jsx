@@ -10,6 +10,7 @@ const AdminBookingInfo = () => {
   const [error, setError] = useState("");
   const [updatingId, setUpdatingId] = useState(null);
   const [statusUpdate, setStatusUpdate] = useState("");
+  const [serviceFilter, setServiceFilter] = useState("");
 
   const fetchBookings = async () => {
     try {
@@ -27,6 +28,16 @@ const AdminBookingInfo = () => {
   useEffect(() => {
     fetchBookings();
   }, []);
+
+  // Get unique service titles for filter dropdown
+  const serviceTitles = Array.from(
+    new Set(bookings.map((b) => b.serviceTitle).filter(Boolean))
+  );
+
+  // Filter bookings by selected service title
+  const filteredBookings = serviceFilter
+    ? bookings.filter((b) => b.serviceTitle === serviceFilter)
+    : bookings;
 
   const handleStatusChange = (bookingId, newStatus) => {
     setUpdatingId(bookingId);
@@ -52,6 +63,22 @@ const AdminBookingInfo = () => {
   return (
     <div className="container py-4">
       <h3 className="mb-4 fw-bold text-center">All Bookings</h3>
+      <div className="row mb-3">
+        <div className="col-md-4 mb-2">
+          <select
+            className="form-select"
+            value={serviceFilter}
+            onChange={(e) => setServiceFilter(e.target.value)}
+          >
+            <option value="">All Service Titles</option>
+            {serviceTitles.map((title) => (
+              <option key={title} value={title}>
+                {title}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
       <div className="table-responsive">
         <table className="table table-bordered table-hover align-middle">
           <thead className="table-light">
@@ -67,8 +94,8 @@ const AdminBookingInfo = () => {
             </tr>
           </thead>
           <tbody>
-            {bookings && bookings.length > 0 ? (
-              bookings.map((booking) => (
+            {filteredBookings && filteredBookings.length > 0 ? (
+              filteredBookings.map((booking) => (
                 <tr key={booking.bookingId}>
                   <td>{booking.bookingId}</td>
                   <td>{booking.userName}</td>
@@ -141,5 +168,5 @@ const AdminBookingInfo = () => {
       </div>
     </div>
   );
-};
+}
 export default AdminBookingInfo;

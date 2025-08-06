@@ -65,3 +65,15 @@ export const getMyRatings = () => {
 export const getWalletBalance = () => {
   return myAxios.get("/wallet/balance").then((res) => res.data);
 }
+
+export const getAllSPAndRatings = () => {
+  return myAxios.get("/auth/sp-ratings").then((res) => res.data);
+}
+
+export const bookService = (serviceProviderId) => {
+  return myAxios.post("/booking",{serviceProviderId}).then((res) => res.data);
+}
+
+export const getMyBookings = () => {
+  return myAxios.get("/user/my-bookings").then((res) => res.data);
+}
