@@ -11,10 +11,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cdac.dao.ServiceDao;
+import com.cdac.dao.ServiceProviderDao;
+import com.cdac.dto.AdminViewRatingDto;
 import com.cdac.dto.AdminViewServicesDto;
 import com.cdac.dto.LoginRequestDto;
 import com.cdac.dto.LoginResponseDto;
 import com.cdac.dto.RegisterRequestDto;
+import com.cdac.entity.ServiceProvider;
 import com.cdac.entity.Services;
 import com.cdac.service.UserService;
 
@@ -31,6 +34,7 @@ public class AuthController {
 	
 	private final UserService userService;
 	private final ServiceDao serviceDao;
+	private final ServiceProviderDao serviceProviderDao;
 	//===================SignUP API mapping===========================//
 	@PostMapping("/register")
 	@Operation(summary = "Register User or Servive_Provider")
@@ -49,6 +53,7 @@ public class AuthController {
 	        return ResponseEntity.ok(userService.login(request));
 	    }
 	 
+	//===================Services API mapping===========================//
 	 @GetMapping("/services")
 	    public ResponseEntity<List<AdminViewServicesDto>> getAllServices() {
 	        List<Services> services = serviceDao.findAll();
@@ -61,6 +66,22 @@ public class AuthController {
 	        	return dto;
 	        }).toList();
 	        return ResponseEntity.ok(dtos);
+	    }
+	 
+	//===================Service Provider and Rating API mapping====================//
+	 @GetMapping("/sp-ratings")
+	    public ResponseEntity<List<AdminViewRatingDto>> getServiceProvidersAndRatings(){
+	    	List<ServiceProvider> serviceProvider = serviceProviderDao.findAll();
+	    	List<AdminViewRatingDto> dtos = serviceProvider.stream().map(serviceProviders ->{
+	    		AdminViewRatingDto dto = new AdminViewRatingDto();
+	    		dto.setId(serviceProviders.getId());
+	    		dto.setServiceProviderName(serviceProviders.getProvider().getName());
+	    		dto.setServiceName(serviceProviders.getServices().getName());
+	    		dto.setRating(serviceProviders.getRating());
+	    		dto.setPrice(serviceProviders.getPrice());
+	    		return dto;
+	    	}).toList();
+	    	return ResponseEntity.ok(dtos);
 	    }
 	
 }
