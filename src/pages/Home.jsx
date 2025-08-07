@@ -137,27 +137,54 @@ const Home = () => {
           color: "#fff",
           textAlign: "center",
           padding: "2rem",
+          borderRadius: 16,
         }}
       >
-       
-        <a href="#services" className="btn btn-lg btn-primary px-5 shadow">
+
+        <a
+          href="#services"
+          className="btn btn-lg px-5 shadow"
+          style={{
+            background: "linear-gradient(90deg, #FFD600 0%, #fffde7 100%)",
+            color: "#4B3BB6",
+            alignSelf: "flex-start",
+            fontWeight: 700,
+            fontSize: 20,
+            border: "none",
+            borderRadius: 8,
+            letterSpacing: 1,
+            boxShadow: "0 4px 24px rgba(44,62,80,0.10)",
+          }}
+        >
           Explore Services
         </a>
       </div>
-
-      {/* Services Section */}
-      <div id="services" className="container py-5">
-        <h2 className="fw-bold text-center mb-5">Our Popular Services</h2>
+      {/* SERVICES SECTION */}
+      <section id="services" className="container py-5">
+        <h2 className="fw-bold text-center mb-5" style={{ letterSpacing: 1.2 }}>
+          <i className="bi bi-stars me-2" style={{ color: "#FFD600" }}></i>
+          Our Popular Services
+        </h2>
         <div className="row g-4">
           {services.length > 0 ? (
             services.map((service) => (
-              <div
-                className="col-12 col-sm-6 col-md-4 col-lg-3 d-flex"
-                key={service.id}
-              >
-                <div className="card service-card shadow-sm flex-fill h-100 border-0 rounded-4 d-flex flex-column">
-                  {/* Image fills the card */}
-                  <div className="service-img-wrapper" style={{ flex: 1, minHeight: 220, background: "#f6f7fa" }}>
+              <div className="col-12 col-sm-6 col-md-4 col-lg-3 d-flex" key={service.id}>
+                <div
+                  className="card service-card shadow-sm flex-fill h-100 border-0 rounded-4 d-flex flex-column"
+                  style={{
+                    transition: "box-shadow 0.2s, transform 0.2s",
+                    cursor: "pointer",
+                  }}
+                  onMouseOver={e => {
+                    e.currentTarget.style.transform = "translateY(-6px) scale(1.03)";
+                    e.currentTarget.style.boxShadow = "0 8px 32px rgba(44,62,80,0.13)";
+                  }}
+                  onMouseOut={e => {
+                    e.currentTarget.style.transform = "";
+                    e.currentTarget.style.boxShadow = "";
+                  }}
+                >
+                  <div className="service-img-wrapper" style={{ flex: 1, minHeight: 220, background: "#f6f7fa", borderRadius: "1rem 1rem 0 0" }}>
                     <img
                       src={serviceImageMap[service.name] || "/assets/service-placeholder.jpg"}
                       alt={service.name}
@@ -165,27 +192,31 @@ const Home = () => {
                       style={{
                         width: "100%",
                         height: "100%",
-                        objectFit: "cover",
+                        objectFit: "contain",
+                        padding: 10,
                         borderRadius: "1rem 1rem 0 0",
                       }}
                     />
                   </div>
-                  {/* Card Body */}
                   <div className="card-body d-flex flex-column justify-content-between">
-                    <h5 className="card-title fw-semibold">{service.name}</h5>
-                    <p
-                      className="card-text text-muted"
-                      style={{ minHeight: 48 }}
-                    >
-                      {service.description?.slice(0, 80) ||
-                        "Professional and reliable service."}
+                    <h5 className="card-title fw-semibold" style={{ color: "#4B3BB6" }}>
+                      <i className="bi bi-gear-fill me-2" style={{ color: "#FFD600" }}></i>
+                      {service.name}
+                    </h5>
+                    <p className="card-text text-muted" style={{ minHeight: 48 }}>
+                      {service.description?.slice(0, 80) || "Professional and reliable service."}
                     </p>
                     <button
                       className="btn mt-auto"
                       style={{
-                        backgroundColor: "#4B3BB6",
+                        background: "linear-gradient(90deg, #4B3BB6 0%, #6C63FF 100%)",
                         color: "#fff",
                         border: "none",
+                        fontWeight: 600,
+                        borderRadius: 8,
+                        letterSpacing: 1,
+                        fontSize: 16,
+                        boxShadow: "0 2px 8px #e0e0e0",
                       }}
                       onClick={() => handleShowDetails(service)}
                     >
@@ -203,9 +234,9 @@ const Home = () => {
             </div>
           )}
         </div>
-      </div>
+      </section>
 
-      {/* Modal for Service Providers */}
+      {/* MODAL FOR SERVICE PROVIDERS */}
       {showModal && (
         <div
           className="modal fade show"
@@ -221,6 +252,7 @@ const Home = () => {
             <div className="modal-content rounded-4">
               <div className="modal-header">
                 <h5 className="modal-title fw-bold">
+                  <i className="bi bi-person-badge me-2" style={{ color: "#4B3BB6" }}></i>
                   {selectedService?.name} - Service Providers
                 </h5>
                 <button
@@ -230,7 +262,6 @@ const Home = () => {
                   onClick={handleCloseModal}
                 ></button>
               </div>
-
               <div className="modal-body">
                 {loadingSP ? (
                   <div className="text-center py-4">
@@ -242,14 +273,24 @@ const Home = () => {
                       <div
                         key={sp.id}
                         className="list-group-item d-flex align-items-center justify-content-between flex-wrap"
-                        style={{ border: "none", borderBottom: "1px solid #eee" }}
+                        style={{
+                          border: "none",
+                          borderBottom: "1px solid #eee",
+                          background: "#f8f9fa",
+                          borderRadius: 10,
+                          marginBottom: 8,
+                          boxShadow: "0 2px 8px #e0e0e0",
+                        }}
                       >
                         <div>
-                          <span className="fw-bold">{sp.serviceProviderName}</span>
+                          <span className="fw-bold" style={{ color: "#4B3BB6" }}>
+                            <i className="bi bi-person-circle me-1"></i>
+                            {sp.serviceProviderName}
+                          </span>
                           <span className="text-muted ms-2" style={{ fontSize: 15 }}>
                             ({sp.serviceName})
                           </span>
-                          <span className="ms-3" style={{ color: "#4B3BB6", fontWeight: 600 }}>
+                          <span className="ms-3" style={{ color: "#388e3c", fontWeight: 600 }}>
                             ₹ {sp.price}
                           </span>
                         </div>
@@ -271,6 +312,13 @@ const Home = () => {
                             className="btn btn-success"
                             disabled={bookingLoading}
                             onClick={() => handleBook(sp.id)}
+                            style={{
+                              fontWeight: 600,
+                              letterSpacing: 1,
+                              borderRadius: 6,
+                              fontSize: 16,
+                              minWidth: 90,
+                            }}
                           >
                             {bookingLoading && bookingId === sp.id ? (
                               <span className="spinner-border spinner-border-sm"></span>
@@ -294,7 +342,6 @@ const Home = () => {
                   <div className="alert alert-danger mt-3">{bookingError}</div>
                 )}
               </div>
-
               <div className="modal-footer">
                 <button
                   type="button"
@@ -311,4 +358,5 @@ const Home = () => {
     </div>
   );
 };
+
 export default Home;

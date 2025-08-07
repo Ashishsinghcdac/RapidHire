@@ -62,8 +62,14 @@ const AllUsers = () => {
     }
   };
 
+  if (loading)
+    return (
+      <div className="d-flex justify-content-center align-items-center" style={{ minHeight: 300 }}>
+        <div className="spinner-border text-primary" role="status"></div>
+        <span className="ms-3">Loading users...</span>
+      </div>
+    );
 
-  if (loading) return <p>Loading users...</p>;
   const filteredUsers = users.filter((user) => {
     if (roleFilter === "ALL") return true;
     if (roleFilter === "USER") return user.role === "USER";
@@ -77,12 +83,19 @@ const AllUsers = () => {
     return true;
   });
 
-
   return (
     <div className="container py-4">
-      <h3 className="mb-4 fw-bold text-center">All Users</h3>
-      <div className="row mb-3">
-        <div className="col-md-4 mb-2">
+      <div className="d-flex align-items-center justify-content-between mb-4">
+        <h3 className="fw-bold mb-0" style={{ letterSpacing: 1.2 }}>
+          <i className="bi bi-people-fill me-2" style={{ color: "#4B3BB6" }}></i>
+          All Users
+        </h3>
+        <span className="badge bg-light text-dark fs-6 px-3 py-2 shadow-sm">
+          Total: {users.length}
+        </span>
+      </div>
+      <div className="row mb-3 g-2">
+        <div className="col-md-4">
           <select
             className="form-select"
             value={roleFilter}
@@ -90,6 +103,7 @@ const AllUsers = () => {
               setRoleFilter(e.target.value);
               setServiceFilter("");
             }}
+            style={{ borderRadius: 8, background: "#f8f9fa" }}
           >
             <option value="ALL">All Roles</option>
             <option value="USER">Customer</option>
@@ -97,11 +111,12 @@ const AllUsers = () => {
           </select>
         </div>
         {roleFilter === "SERVICE_PROVIDER" && (
-          <div className="col-md-4 mb-2">
+          <div className="col-md-4">
             <select
               className="form-select"
               value={serviceFilter}
               onChange={(e) => setServiceFilter(e.target.value)}
+              style={{ borderRadius: 8, background: "#f8f9fa" }}
             >
               <option value="">All Services</option>
               {allServices.map((service) => (
@@ -113,18 +128,39 @@ const AllUsers = () => {
           </div>
         )}
       </div>
+      {error && (
+        <div className="alert alert-danger py-2 mb-3">{error}</div>
+      )}
       <div className="table-responsive">
-        <table className="table table-bordered table-hover align-middle">
+        <table className="table table-bordered table-hover align-middle shadow-sm" style={{ borderRadius: 12, overflow: "hidden" }}>
           <thead className="table-light">
             <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Address</th>
-              <th>Role</th>
-              {roleFilter === "SERVICE_PROVIDER" && <th>Service</th>}
-              <th>Delete</th>
+              <th>
+                <i className="bi bi-hash"></i> ID
+              </th>
+              <th>
+                <i className="bi bi-person-circle"></i> Name
+              </th>
+              <th>
+                <i className="bi bi-envelope"></i> Email
+              </th>
+              <th>
+                <i className="bi bi-telephone"></i> Phone
+              </th>
+              <th>
+                <i className="bi bi-geo-alt"></i> Address
+              </th>
+              <th>
+                <i className="bi bi-person-badge"></i> Role
+              </th>
+              {roleFilter === "SERVICE_PROVIDER" && (
+                <th>
+                  <i className="bi bi-briefcase"></i> Service
+                </th>
+              )}
+              <th>
+                <i className="bi bi-trash"></i> Delete
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -132,20 +168,34 @@ const AllUsers = () => {
               filteredUsers.map((user) => (
                 <tr key={user.id}>
                   <td>{user.id}</td>
-                  <td>{user.name}</td>
+                  <td>
+                    <span className="fw-semibold">{user.name}</span>
+                  </td>
                   <td>{user.email}</td>
                   <td>{user.phone}</td>
                   <td>{user.address}</td>
-                  <td>{user.role}</td>
+                  <td>
+                    <span
+                      className={
+                        user.role === "USER"
+                          ? "badge bg-primary"
+                          : "badge bg-warning text-dark"
+                      }
+                      style={{ fontSize: 13, letterSpacing: 1 }}
+                    >
+                      {user.role}
+                    </span>
+                  </td>
                   {roleFilter === "SERVICE_PROVIDER" && (
                     <td>{user.service || "-"}</td>
                   )}
                   <td>
                     <button
-                      className="btn btn-danger btn-sm"
+                      className="btn btn-outline-danger btn-sm"
                       onClick={() => handleDelete(user.id)}
+                      title="Delete User"
                     >
-                      Delete
+                      <i className="bi bi-trash"></i>
                     </button>
                   </td>
                 </tr>
@@ -163,4 +213,5 @@ const AllUsers = () => {
     </div>
   );
 };
+
 export default AllUsers;

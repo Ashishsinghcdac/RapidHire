@@ -32,11 +32,27 @@ const Navbar = () => {
   return (
     <nav
       className="navbar navbar-expand-lg fixed-top shadow"
-      style={{ backgroundColor: "#c6c3d5" }}
+      style={{
+        background: "linear-gradient(90deg, #4B3BB6 0%, #FFD600 100%)",
+        minHeight: 64,
+        borderBottom: "2px solid #FFD600",
+        boxShadow: "0 2px 12px rgba(44,62,80,0.07)",
+        zIndex: 1051,
+      }}
     >
       <div className="container-fluid">
-        <a className="navbar-brand d-flex align-items-center" href="/">
-          <span className="fw-bold fs-5 text-dark">RAPID HIRE</span>
+        <a className="navbar-brand d-flex align-items-center" href="/" style={{ color: "#fff" }}>
+          <span
+            className="fw-bold fs-4"
+            style={{
+              letterSpacing: 2,
+              color: "#FFD600",
+              textShadow: "1px 1px 8px #4B3BB6",
+            }}
+          >
+            <i className="bi bi-lightning-charge-fill me-2" style={{ color: "#FFD600", fontSize: 28 }}></i>
+            RAPID HIRE
+          </span>
         </a>
         <button
           className="navbar-toggler"
@@ -46,25 +62,76 @@ const Navbar = () => {
           aria-controls="navbarNav"
           aria-expanded="false"
           aria-label="Toggle navigation"
+          style={{ border: "none", color: "#FFD600" }}
         >
           <span className="navbar-toggler-icon"></span>
         </button>
 
         <div className="collapse navbar-collapse justify-content-end" id="navbarNav">
-          <ul className="navbar-nav mb-2 mb-lg-0">
+          <ul className="navbar-nav mb-2 mb-lg-0 align-items-center">
             <li className="nav-item">
-              <a className="nav-link fw-semibold text-dark" href="/">Home</a>
+              <a
+                className="nav-link fw-semibold"
+                href="/"
+                style={{
+                  color: "#000000",
+                  background: "#B3A3CF",
+                  fontWeight: 600,
+                  fontSize: 17,
+                  marginRight: 12,
+                  borderRadius: 8,
+                  padding: "6px 18px",
+                  marginTop: 2,
+                  marginBottom: 2,
+                  transition: "background 0.2s, color 0.2s",
+                  boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                  border: "none",
+                }}
+              >
+                Home
+              </a>
             </li>
             {role === "ADMIN" ? (
               <>
                 <li className="nav-item">
-                  <a className="nav-link fw-semibold text-dark" href="/admin">AdminDashboard</a>
+                  <a
+                    className="nav-link fw-semibold"
+                    href="/admin"
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      transition: "background 0.2s, color 0.2s",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
+                  >
+                    AdminDashboard
+                  </a>
                 </li>
                 <li className="nav-item">
                   <a
-                    className="nav-link fw-semibold text-dark"
+                    className="nav-link fw-semibold"
                     href="#"
-                    style={{ cursor: "pointer" }}
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      cursor: "pointer",
+                      transition: "background 0.2s, color 0.2s",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
                     onClick={e => {
                       e.preventDefault();
                       handleLogout();
@@ -77,13 +144,44 @@ const Navbar = () => {
             ) : role === "SERVICE_PROVIDER" ? (
               <>
                 <li className="nav-item">
-                  <a className="nav-link fw-semibold text-dark" href="/service-provider">SP Dashboard</a>
+                  <a
+                    className="nav-link fw-semibold"
+                    href="/service-provider"
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      transition: "background 0.2s, color 0.2s",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
+                  >
+                    SP Dashboard
+                  </a>
                 </li>
                 <li className="nav-item">
                   <a
-                    className="nav-link fw-semibold text-dark"
+                    className="nav-link fw-semibold"
                     href="#"
-                    style={{ cursor: "pointer" }}
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      cursor: "pointer",
+                      transition: "background 0.2s, color 0.2s",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
                     onClick={e => {
                       e.preventDefault();
                       handleLogout();
@@ -96,18 +194,65 @@ const Navbar = () => {
             ) : role ? (
               <>
                 <li className="nav-item">
-                  <a className="nav-link fw-semibold text-dark" href="/profile">MyProfile</a>
+                  <a
+                    className="nav-link fw-semibold"
+                    href="/profile"
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      transition: "background 0.2s, color 0.2s",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
+                  >
+                    MyProfile
+                  </a>
                 </li>
                 <li className="nav-item d-flex align-items-center">
-                  <span className="nav-link fw-semibold text-dark" style={{ cursor: "default" }}>
+                  <span
+                    className="nav-link fw-semibold"
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      cursor: "default",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
+                  >
+                    <i className="bi bi-person-circle me-1"></i>
                     Hi, {name}
                   </span>
                 </li>
                 <li className="nav-item">
                   <a
-                    className="nav-link fw-semibold text-dark"
+                    className="nav-link fw-semibold"
                     href="#"
-                    style={{ cursor: "pointer" }}
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      cursor: "pointer",
+                      transition: "background 0.2s, color 0.2s",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
                     onClick={e => {
                       e.preventDefault();
                       handleLogout();
@@ -120,16 +265,88 @@ const Navbar = () => {
             ) : (
               <>
                 <li className="nav-item">
-                  <a className="nav-link fw-semibold text-dark" href="/login">Login</a>
+                  <a
+                    className="nav-link fw-semibold"
+                    href="/login"
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      transition: "background 0.2s, color 0.2s",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
+                  >
+                    Login
+                  </a>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link fw-semibold text-dark" href="/register">Register</a>
+                  <a
+                    className="nav-link fw-semibold"
+                    href="/register"
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      transition: "background 0.2s, color 0.2s",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
+                  >
+                    Register
+                  </a>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link fw-semibold text-dark" href="/aboutus">AboutUs</a>
+                  <a
+                    className="nav-link fw-semibold"
+                    href="/aboutus"
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      transition: "background 0.2s, color 0.2s",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
+                  >
+                    AboutUs
+                  </a>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link fw-semibold text-dark" href="/contactus">ContactUs</a>
+                  <a
+                    className="nav-link fw-semibold"
+                    href="/contactus"
+                    style={{
+                      color: "#000000",
+                      background: "#B3A3CF",
+                      fontWeight: 600,
+                      fontSize: 17,
+                      marginRight: 12,
+                      borderRadius: 8,
+                      padding: "6px 18px",
+                      marginTop: 2,
+                      marginBottom: 2,
+                      transition: "background 0.2s, color 0.2s",
+                      boxShadow: "0 2px 8px rgba(44,62,80,0.07)",
+                    }}
+                  >
+                    ContactUs
+                  </a>
                 </li>
               </>
             )}
