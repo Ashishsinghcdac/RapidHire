@@ -77,3 +77,7 @@ export const bookService = (serviceProviderId) => {
 export const getMyBookings = () => {
   return myAxios.get("/user/my-bookings").then((res) => res.data);
 }
+
+export const submitRating = (ratingData) => {
+  return myAxios.post("/rating/submit-rating", ratingData).then((res) => res.data);
+}

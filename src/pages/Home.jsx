@@ -11,6 +11,7 @@ import haircut from "../assets/images/haircut.webp";
 import cleaning from "../assets/images/cleaning.webp";
 import RO from "../assets/images/RO.png";
 import spa from "../assets/images/spa.avif";
+import car_wash from "../assets/images/car_wash.jpg";
 
 import "./home.css";
 
@@ -22,6 +23,7 @@ const serviceImageMap = {
   "Pest control": pest,
   "Plumbing": plumbing,
   "Spa Services": spa,
+  "Car Wash": car_wash,
 };
 
 const Home = () => {
