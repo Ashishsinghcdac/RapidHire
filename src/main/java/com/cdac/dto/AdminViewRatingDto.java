@@ -10,4 +10,5 @@ public class AdminViewRatingDto {
 	private String serviceProviderName;
 	private String serviceName;
 	private BigDecimal Rating;
+	private BigDecimal price;
 }

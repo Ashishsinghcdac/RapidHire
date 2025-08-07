@@ -11,5 +11,6 @@ public class AdminViewUserDto {
     private String email;
     private String phone;
     private String address;
+    private String service;
     private UserRole role;
 }

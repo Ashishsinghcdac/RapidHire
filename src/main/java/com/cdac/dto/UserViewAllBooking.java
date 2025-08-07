@@ -1,5 +1,6 @@
 package com.cdac.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import com.cdac.entity.BookingStatus;
@@ -13,4 +14,5 @@ public class UserViewAllBooking {
 	private String serviceProviderName;
 	private LocalDateTime bookingDate;
 	private BookingStatus status;
+	private BigDecimal rating;
 }

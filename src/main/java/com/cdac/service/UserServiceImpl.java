@@ -3,6 +3,7 @@ package com.cdac.service;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,6 +17,7 @@ import com.cdac.config.JwtUtil;
 import com.cdac.custom_exceptions.ResourceAlreadyExistsException;
 import com.cdac.custom_exceptions.ResourceNotFoundException;
 import com.cdac.dao.BookingDao;
+import com.cdac.dao.RatingDao;
 import com.cdac.dao.ServiceDao;
 import com.cdac.dao.ServiceProviderDao;
 import com.cdac.dao.UserDao;
@@ -26,6 +28,7 @@ import com.cdac.dto.ServiceSelectionDto;
 import com.cdac.dto.UserDto;
 import com.cdac.dto.UserViewAllBooking;
 import com.cdac.entity.Bookings;
+import com.cdac.entity.Ratings;
 import com.cdac.entity.ServiceProvider;
 import com.cdac.entity.Services;
 import com.cdac.entity.User;
@@ -55,6 +58,8 @@ public class UserServiceImpl implements UserService {
 	private ServiceProviderDao serviceProviderDao;
 	@Autowired
 	private BookingDao bookingDao;
+	@Autowired
+	private RatingDao ratingDao;
 	
 	UserServiceImpl(PasswordEncoder passwordEncoder) {
         this.passwordEncoder = passwordEncoder;
@@ -184,6 +189,9 @@ public class UserServiceImpl implements UserService {
 	        dto.setServiceName(booking.getServiceProvider().getServices().getName());
 	        dto.setBookingDate(booking.getBookingDate());
 	        dto.setStatus(booking.getStatus());
+	        
+	        Optional<Ratings> rating = ratingDao.findByBookings(booking);
+	        rating.ifPresent(r -> dto.setRating(r.getRating()));
 	        return dto;
 	    }).toList();
 	}

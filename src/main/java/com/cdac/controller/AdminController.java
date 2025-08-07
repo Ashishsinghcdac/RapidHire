@@ -1,6 +1,7 @@
 package com.cdac.controller;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -27,6 +28,7 @@ import com.cdac.entity.Bookings;
 import com.cdac.entity.ServiceProvider;
 import com.cdac.entity.Services;
 import com.cdac.entity.User;
+import com.cdac.entity.UserRole;
 import com.cdac.service.ServiceManagementService;
 import com.cdac.service.UserService;
 
@@ -91,7 +93,16 @@ public class AdminController {
     		dto.setPhone(users.getPhone());
     		dto.setAddress(users.getAddress());
     		dto.setRole(users.getRole());
-    		return dto;
+    		
+    		if (users.getRole().equals(UserRole.SERVICE_PROVIDER)) {
+    			serviceProviderDao.findByUserId(users.getId()).ifPresent(sp -> {
+    			    dto.setService(sp.getServices().getName());
+    			});
+            }
+
+            return dto;
+    		
+    		
     	}).toList();
     	
     	return ResponseEntity.ok(dtos);
@@ -134,6 +145,7 @@ public class AdminController {
     		dto.setServiceProviderName(serviceProviders.getProvider().getName());
     		dto.setServiceName(serviceProviders.getServices().getName());
     		dto.setRating(serviceProviders.getRating());
+    		dto.setPrice(serviceProviders.getPrice());
     		return dto;
     	}).toList();
     	return ResponseEntity.ok(dtos);
