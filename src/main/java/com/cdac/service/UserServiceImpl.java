@@ -28,7 +28,7 @@ import com.cdac.dto.RegisterRequestDto;
 import com.cdac.dto.ServiceSelectionDto;
 import com.cdac.dto.UserDto;
 import com.cdac.dto.UserViewAllBooking;
-import com.cdac.dto.UserViewAllTransactionDto;
+
 import com.cdac.entity.Bookings;
 import com.cdac.entity.Payment;
 import com.cdac.entity.Ratings;
