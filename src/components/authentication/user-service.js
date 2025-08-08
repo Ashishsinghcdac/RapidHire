@@ -81,3 +81,7 @@ export const getMyBookings = () => {
 export const submitRating = (ratingData) => {
   return myAxios.post("/rating/submit-rating", ratingData).then((res) => res.data);
 }
+
+export const getTransactionHistory = () => {
+  return myAxios.get("/wallet/transactions").then((res) => res.data);
+}

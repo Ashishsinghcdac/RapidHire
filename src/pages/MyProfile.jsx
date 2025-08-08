@@ -140,7 +140,45 @@ const MyProfile = () => {
             <span className="text-muted small">View your past & current bookings</span>
           </div>
         </div>
-
+        <div className="col-12 col-md-6 col-lg-4">
+          <div
+            className="card shadow p-4 h-100 d-flex flex-column align-items-center justify-content-center text-center"
+            style={{
+              borderRadius: 18,
+              border: "none",
+              background: "#f5f7fa",
+              cursor: "pointer",
+              transition: "box-shadow 0.2s, transform 0.2s",
+            }}
+            onClick={() => navigate("/my-transactions")}
+            onMouseOver={e => {
+              e.currentTarget.style.transform = "translateY(-4px) scale(1.03)";
+              e.currentTarget.style.boxShadow = "0 8px 32px rgba(44,62,80,0.13)";
+            }}
+            onMouseOut={e => {
+              e.currentTarget.style.transform = "";
+              e.currentTarget.style.boxShadow = "";
+            }}
+          >
+            <div
+              style={{
+                background: "#e3e0f7",
+                borderRadius: "50%",
+                width: 60,
+                height: 60,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                marginBottom: 14,
+                boxShadow: "0 2px 8px #e0e0e0",
+              }}
+            >
+              <i className="bi bi-receipt" style={{ fontSize: 30, color: "#4B3BB6" }}></i>
+            </div>
+            <h5 className="fw-bold mb-1" style={{ color: "#232526" }}>Transactions</h5>
+            <span className="text-muted small">View your wallet transaction history</span>
+          </div>
+        </div>
         {/* Wallet Topup Card */}
         <div className="col-12 col-md-6 col-lg-4">
           <div

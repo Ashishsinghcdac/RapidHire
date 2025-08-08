@@ -19,6 +19,7 @@ import ServiceProviderBookingInfo from './pages/ServiceProviderBookingInfo';
 import ProtectedRoute from './components/authentication/ProtectedRoute';
 import MyProfile from './pages/MyProfile';
 import MyBookings from './pages/MyBookings';
+import MyTransactions from './pages/MyTransactions';
 import './App.css';
 
 function App() {
@@ -60,6 +61,7 @@ function App() {
               <Route element={<ProtectedRoute allowedRoles={['USER']}/>}>
                <Route path="/profile" element={<MyProfile />} />
               <Route path="/my-bookings" element={<MyBookings />} />
+              <Route path="/my-transactions" element={<MyTransactions />} />
               </Route>
 
             </Routes>
