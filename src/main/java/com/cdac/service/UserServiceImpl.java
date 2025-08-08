@@ -17,6 +17,7 @@ import com.cdac.config.JwtUtil;
 import com.cdac.custom_exceptions.ResourceAlreadyExistsException;
 import com.cdac.custom_exceptions.ResourceNotFoundException;
 import com.cdac.dao.BookingDao;
+import com.cdac.dao.PaymentDao;
 import com.cdac.dao.RatingDao;
 import com.cdac.dao.ServiceDao;
 import com.cdac.dao.ServiceProviderDao;
@@ -27,7 +28,9 @@ import com.cdac.dto.RegisterRequestDto;
 import com.cdac.dto.ServiceSelectionDto;
 import com.cdac.dto.UserDto;
 import com.cdac.dto.UserViewAllBooking;
+import com.cdac.dto.UserViewAllTransactionDto;
 import com.cdac.entity.Bookings;
+import com.cdac.entity.Payment;
 import com.cdac.entity.Ratings;
 import com.cdac.entity.ServiceProvider;
 import com.cdac.entity.Services;
@@ -60,6 +63,9 @@ public class UserServiceImpl implements UserService {
 	private BookingDao bookingDao;
 	@Autowired
 	private RatingDao ratingDao;
+	@Autowired
+	private EmailService emailService;
+	
 	
 	UserServiceImpl(PasswordEncoder passwordEncoder) {
         this.passwordEncoder = passwordEncoder;
@@ -153,6 +159,13 @@ public class UserServiceImpl implements UserService {
 	            serviceProviderDao.save(sp);
 	        }
 	    }
+	    
+	    emailService.sendSimpleMail(
+	    	    user.getEmail(),
+	    	    "Welcome to RapidHire!",
+	    	    "Hello " + user.getName() + ",\n\nYour registration was successful.\n\nThank you!"
+	    	);
+
 
 	    return "User registered successfully as " + user.getRole().name();
 	}
@@ -195,4 +208,5 @@ public class UserServiceImpl implements UserService {
 	        return dto;
 	    }).toList();
 	}
+
 }

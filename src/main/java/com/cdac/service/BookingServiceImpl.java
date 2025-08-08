@@ -34,6 +34,7 @@ public class BookingServiceImpl implements BookingService {
 	private final BookingDao bookingDao;
 	private final PaymentDao paymentDao;
 	private final WalletTransactionService walletTransactionService;
+	private final EmailService emailService;
 
 	@Override
 	public BookingResponseDto bookService(String email, BookingRequestDto dto) {
@@ -67,6 +68,12 @@ public class BookingServiceImpl implements BookingService {
         payment.setAmount(servicePrice);
         payment.setStatus(PaymentStatus.SUCCESS);
         paymentDao.save(payment);
+        
+        walletTransactionService.recordTransaction(customer, servicePrice, TransactionType.BOOKING_DEBIT,
+                "Amount debited for booking service: " + sp.getServices().getName(),
+                booking,
+                payment
+        );
 
         // map to DTO
         BookingResponseDto res = new BookingResponseDto();
@@ -76,6 +83,16 @@ public class BookingServiceImpl implements BookingService {
         res.setBookingDate(saved.getBookingDate());
         res.setStatus(saved.getStatus());
         res.setTotalPrice(saved.getTotalPrice());
+        
+        emailService.sendSimpleMail(
+        	    customer.getEmail(),
+        	    "Booking Confirmed",
+        	    "Dear " + customer.getName() + ",\n\n" +
+        	    "Your booking for \"" + sp.getServices().getName() + "\" on " + booking.getBookingDate() + " is confirmed.\n" +
+        	    "Your service provider **" + sp.getProvider().getName() + "** is on his way!!\n\n" +
+        	    "Thank you for choosing us, RAPID HIRE"
+        	);
+
 
         return res;
     }
@@ -137,9 +154,38 @@ public class BookingServiceImpl implements BookingService {
 	    
 	    if (newStatus == BookingStatus.COMPLETED) {
 	        distributePayment(booking);
+
+	        // Send completion email with rating prompt
+	        User customer = booking.getUser();
+	        ServiceProvider sp = booking.getServiceProvider();
+
+	        emailService.sendSimpleMail(
+	            customer.getEmail(),
+	            "Service Completed - We'd Love Your Feedback!",
+	            "Dear " + customer.getName() + ",\n\n" +
+	            "Your service \"" + sp.getServices().getName() + "\" provided by " +
+	            sp.getProvider().getName() + " on " + booking.getBookingDate() + " has been successfully completed.\n\n" +
+	            "We’d love to hear about your experience. Please take a moment to rate and review the service.\n\n" +
+	            "Thank you for choosing Rapid Hire!"
+	        );
+
 	    } else if (newStatus == BookingStatus.CANCELLED) {
 	        refundToCustomer(booking);
+
+	        // Send cancellation email
+	        User customer = booking.getUser();
+	        ServiceProvider sp = booking.getServiceProvider();
+
+	        emailService.sendSimpleMail(
+	            customer.getEmail(),
+	            "Service Cancelled, your money has been refunded.",
+	            "Dear " + customer.getName() + ",\n\n" +
+	            "Your booking for \"" + sp.getServices().getName() + "\" scheduled on " + booking.getBookingDate() + " has been cancelled.\n\n" +
+	            "We understand plans can change. You can rebook the service anytime at your convenience.\n\n" +
+	            "Thank you for using Rapid Hire – we're always here to serve you!"
+	        );
 	    }
+
 
 	    return ServiceResult.success("Booking status updated to " + newStatus);
 	}
