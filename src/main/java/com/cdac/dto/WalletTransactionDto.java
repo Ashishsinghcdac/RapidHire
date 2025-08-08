@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class WalletTransactionDto {
     private BigDecimal amount;
-    private String transactionType; // e.g., TOP_UP, PAYMENT, COMMISSION, REFUND
+    private String transactionType;
     private String description;
-    private Long bookingId; // Nullable if not linked to a booking
+    private Long bookingId; 
 }
