@@ -160,11 +160,11 @@ public class UserServiceImpl implements UserService {
 	        }
 	    }
 	    
-	    emailService.sendSimpleMail(
-	    	    user.getEmail(),
-	    	    "Welcome to RapidHire!",
-	    	    "Hello " + user.getName() + ",\n\nYour registration was successful.\n\nThank you!"
-	    	);
+	  //  emailService.sendSimpleMail(
+	   // 	    user.getEmail(),
+	    //	    "Welcome to RapidHire!",
+	    //	    "Hello " + user.getName() + ",\n\nYour registration was successful.\n\nThank you!"
+	    	//);
 
 
 	    return "User registered successfully as " + user.getRole().name();
